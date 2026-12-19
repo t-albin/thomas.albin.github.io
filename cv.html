@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Thomas ALBIN</title>
+  <style>
+    :root {
+      --bg: #eef2f6;
+      --paper: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #0f2942;
+      --rule: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      padding: 1.5rem 1rem 3rem;
+    }
+
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-back {
+      background: #ffffff;
+      color: var(--accent);
+    }
+
+    .btn-download {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .sheet {
+      background: var(--paper);
+      padding: 2.2rem 2.4rem;
+      box-shadow: 0 10px 30px rgba(15, 41, 66, 0.08);
+    }
+
+    .header h1 {
+      font-size: 1.85rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .header .role {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+      margin-top: 0.15rem;
+    }
+
+    .contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem 1.2rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 0.55rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .contact-line a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 1.6rem 2rem;
+      margin-top: 1.35rem;
+    }
+
+    section.block {
+      margin-bottom: 1.25rem;
+    }
+
+    section.block:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.6rem;
+    }
+
+    h2::before {
+      content: "";
+      width: 12px;
+      height: 2.5px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    p {
+      font-size: 0.9rem;
+      color: #1f2937;
+      text-align: justify;
+    }
+
+    .skill-group {
+      margin-bottom: 0.65rem;
+    }
+
+    .skill-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+    }
+
+    ul {
+      padding-left: 1.05rem;
+      font-size: 0.88rem;
+      color: #1f2937;
+    }
+
+    li {
+      margin-bottom: 0.22rem;
+    }
+
+    .exp {
+      margin-bottom: 1.15rem;
+    }
+
+    .exp:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .exp-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+    }
+
+    @media (max-width: 720px) {
+      .sheet {
+        padding: 1.4rem 1.2rem;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      p {
+        text-align: left;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .sheet {
+        box-shadow: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="toolbar">
+      <a href="index.html" class="btn btn-back">← Retour au portfolio</a>
+      <a href="CV_Thomas_ALBIN.pdf" download="CV_Thomas_ALBIN.pdf" class="btn btn-download">Télécharger le CV (PDF)</a>
+    </div>
+
+    <article class="sheet">
+      <header class="header">
+        <h1>Thomas Albin</h1>
+        <div class="role">Alternant Administrateur Systèmes &amp; Réseaux</div>
+        <div class="contact-line">
+          <span>Toulouse</span>
+          <span>|</span>
+          <a href="mailto:thomas.albin.fr@gmail.com">thomas.albin.fr@gmail.com</a>
+          <span>|</span>
+          <span>Disponibilité : Alternance 4j/1j</span>
+        </div>
+      </header>
+
+      <div class="grid">
+        <div>
+          <section class="block">
+            <h2>Profil</h2>
+            <p>
+              Étudiant en Bachelor Administrateur d'Infrastructures Sécurisées après l'obtention d'un BTS CIEL (Cybersécurité, Informatique et Réseaux), je recherche une alternance au rythme de 4 jours en entreprise et 1 jour en formation. Passionné par les systèmes, les réseaux et la cybersécurité, j'ai acquis une première expérience en administration système et réseau, notamment dans la supervision d'infrastructures, la gestion des tickets, la virtualisation et les solutions cloud. Rigoureux, curieux et doté d'un bon esprit d'analyse, je souhaite contribuer à la performance et à la sécurisation des environnements informatiques tout en développant mes compétences techniques au sein d'une équipe IT.
+            </p>
+          </section>
+
+          <section class="block">
+            <h2>Compétences</h2>
+
+            <div class="skill-group">
+              <div class="skill-title">Systèmes</div>
+              <ul>
+                <li>Windows 10/11</li>
+                <li>Linux (Ubuntu, Debian)</li>
+                <li>Administration système</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-title">Réseaux</div>
+              <ul>
+                <li>TCP/IP</li>
+                <li>DHCP / DNS</li>
+                <li>Téléphonie IP (VoIP)</li>
+                <li>Configuration et maintenance des équipements réseau</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-title">Virtualisation &amp; Cloud</div>
+              <ul>
+                <li>VMware</li>
+                <li>VirtualBox</li>
+                <li>Création et gestion de machines virtuelles OVH Cloud</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-title">Supervision &amp; Support</div>
+              <ul>
+                <li>NinjaOne</li>
+                <li>GLPI</li>
+                <li>Request Tracker</li>
+                <li>Gestion des incidents et support utilisateurs</li>
+              </ul>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-title">Cybersécurité</div>
+              <ul>
+                <li>Veille technologique</li>
+                <li>Sécurisation des infrastructures</li>
+                <li>Bonnes pratiques de sécurité informatique</li>
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <div>
+          <section class="block">
+            <h2>Expérience professionnelle</h2>
+
+            <div class="exp">
+              <div class="exp-title">Administrateur Réseau et Système</div>
+              <div class="exp-meta">LabSoft — Labège | 2024</div>
+              <ul>
+                <li>Supervision et administration des systèmes via NinjaOne.</li>
+                <li>Gestion et suivi des demandes utilisateurs avec GLPI.</li>
+                <li>Installation et configuration de Request Tracker pour optimiser le traitement des tickets.</li>
+                <li>Création et administration de machines virtuelles sur le Cloud OVH.</li>
+                <li>Mise en place et configuration d'une solution de téléphonie IP (VoIP).</li>
+                <li>Participation au maintien en conditions opérationnelles des infrastructures informatiques.</li>
+              </ul>
+            </div>
+
+            <div class="exp">
+              <div class="exp-title">Électricien bâtiment neuf et rénovation</div>
+              <div class="exp-meta">Mamelec | 2020 – 2023</div>
+              <ul>
+                <li>Réalisation d'installations électriques dans des bâtiments neufs et en rénovation.</li>
+                <li>Installation et raccordement de prises électriques, interrupteurs et luminaires.</li>
+                <li>Câblage et mise en service de tableaux électriques.</li>
+                <li>Lecture et application de schémas techniques.</li>
+                <li>Respect des normes de sécurité et des procédures d'installation.</li>
+                <li>Diagnostic et résolution de problématiques techniques sur les installations.</li>
+                <li>Travail en équipe sur des chantiers nécessitant rigueur, organisation et autonomie.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="block">
+            <h2>Qualités</h2>
+            <ul>
+              <li>Rigueur</li>
+              <li>Esprit d'analyse</li>
+              <li>Autonomie</li>
+              <li>Curiosité technique</li>
+              <li>Sens du service</li>
+              <li>Travail en équipe</li>
+              <li>Capacité d'apprentissage rapide</li>
+            </ul>
+          </section>
+
+          <section class="block">
+            <h2>Centres d'intérêt</h2>
+            <ul>
+              <li>Cybersécurité</li>
+              <li>Veille technologique</li>
+              <li>R
