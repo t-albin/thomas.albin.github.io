@@ -1,1 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thomas ALBIN — Administrateur d'Infrastructures Sécurisées</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-hover: #1e293b;
+      --border: #1f2937;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 17, 32, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Conteneur principal */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 640px;
+      margin-bottom: 1.75rem;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1120;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Sections */
+    section {
+      padding: 3.25rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 1.2em;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* Grilles */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card .meta {
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 0.7rem;
+      display: block;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* Tags */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      padding: 0.22rem 0.6rem;
+      background: #1e293b;
+      color: #cbd5e1;
+      border-radius: 6px;
+      border: 1px solid #334155;
+    }
+
+    /* Parcours */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 1.1rem;
+    }
+
+    .timeline-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.05rem;
+    }
+
+    .timeline-item .meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0.2rem 0 0.5rem;
+      display: block;
+    }
+
+    .timeline-item p {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+    }
+
+    /* Contact */
+    .contact-links {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 3rem 0 2.5rem;
+      }
+      section {
+        padding: 2.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">Thomas <span>ALBIN</span></div>
+      <div class="nav-links">
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#parcours">Parcours</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="hero">
+      <div class="badge">Recherche d'alternance — Région toulousaine</div>
+      <h1>Administrateur d'Infrastructures Sécurisées</h1>
+      <p>
+        Étudiant en Bachelor 3 AIS (titulaire d'un BTS CIEL), passionné par l'administration systèmes, les réseaux d'entreprise et la sécurisation d'infrastructures. Je cherche une alternance (rythme 1 jour entreprise / 4 jours école) autour de Toulouse.
+      </p>
+      <div class="cta-group">
+        <a href="#projets" class="btn btn-primary">Voir mes projets</a>
+        <a href="#contact" class="btn btn-secondary">Me contacter</a>
+      </div>
+    </div>
+
+    <!-- Compétences -->
+    <section id="competences">
+      <h2>Compétences techniques</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Réseaux & Sécurité</h3>
+          <p>Segmentation réseau, routage dynamique et configuration d'équipements d'entreprise.</p>
+          <div class="tags">
+            <span class="tag">Cisco IOS</span>
+            <span class="tag">VLAN / Trunk</span>
+            <span class="tag">OSPF</span>
+            <span class="tag">FortiGate</span>
+            <span class="tag">Subnetting</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Systèmes & Support</h3>
+          <p>Administration quotidienne, supervision d'infrastructures et gestion d'incidents.</p>
+          <div class="tags">
+            <span class="tag">NinjaOne</span>
+            <span class="tag">GLPI</span>
+            <span class="tag">Windows</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Support N1/N2</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Auto-hébergement & Hardware</h3>
+          <p>Déploiement et maintenance de serveurs de jeux et diagnostic matériel.</p>
+          <div class="tags">
+            <span class="tag">Serveurs dédiés</span>
+            <span class="tag">Diagnostic</span>
+            <span class="tag">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projets -->
+    <section id="projets">
+      <h2>Projets & Labs</h2>
+      <div class="grid">
+        <div class="card">
+          <span class="meta">Lab Réseau</span>
+          <h3>Architecture VLAN, Trunk & OSPF</h3>
+          <p>
+            Conception et configuration d'un réseau segmenté sous Cisco IOS : création de VLANs, liens trunk sécurisés (<code>switchport nonegotiate</code>), routage OSPF et interfaces VLAN sur pare-feu FortiGate.
+          </p>
+          <div class="tags">
+            <span class="tag">Cisco</span>
+            <span class="tag">FortiGate</span>
+            <span class="tag">OSPF</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="meta">Infrastructure & Support</span>
+          <h3>Supervision & Ticketing en entreprise</h3>
+          <p>
+            Mise en pratique durant mon stage chez LabSoft : suivi d'alertes et maintenance de parc via NinjaOne, traitement et documentation des tickets utilisateurs dans GLPI.
+          </p>
+          <div class="tags">
+            <span class="tag">NinjaOne</span>
+            <span class="tag">GLPI</span>
+            <span class="tag">Support</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="meta">Projet Personnel</span>
+          <h3>Administration de serveur Minecraft Bedrock</h3>
+          <p>
+            Gestion et configuration d'un serveur multijoueur hébergé sur Minestrator : gestion des add-ons, dépannage des erreurs serveur et maintenance de la stabilité.
+          </p>
+          <div class="tags">
+            <span class="tag">Minestrator</span>
+            <span class="tag">Config</span>
+            <span class="tag">Troubleshooting</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parcours -->
+    <section id="parcours">
+      <h2>Parcours & Expériences</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Bachelor 3 — Administrateur d'Infrastructures Sécurisées</h3>
+          <span class="meta">En cours — Rythme : 1 jour entreprise / 4 jours formation</span>
+          <p>Approfondissement en administration systèmes, sécurité réseau, virtualisation et gestion d'infrastructures.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>Stage — Administration Systèmes & Support (LabSoft)</h3>
+          <span class="meta">1 mois — Région toulousaine</span>
+          <p>Support technique quotidien, supervision de postes et serveurs avec NinjaOne et gestion des tickets sous GLPI.</p>
+        </div>
+
+        <div class="timeline-item">
+          <h3>BTS CIEL</h3>
+          <span class="meta">Diplôme obtenu</span>
+          <p>Cybersécurité, Informatique et réseaux, Électronique — bases solides en réseaux, systèmes et sécurité.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact</h2>
+      <p style="color: var(--muted);">
+        Disponible pour échanger autour d'une alternance en administration systèmes et réseaux sur Toulouse et ses environs.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:[ton.email@exemple.com]" class="btn btn-primary">M'envoyer un email</a>
+        <a href="https://github.com/[ton-pseudo]" target="_blank" class="btn btn-secondary">GitHub</a>
+        <a href="https://www.linkedin.com/in/[ton-linkedin]" target="_blank" class="btn btn-secondary">LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Thomas ALBIN — Hébergé sur GitHub Pages
+  </footer>
+
+</body>
+</html>
