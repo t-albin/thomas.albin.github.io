@@ -13,4 +13,4 @@ Ce site présente mon parcours, mes compétences techniques et mes expériences 
 * **GitHub Pages** pour l'hébergement
 
 ## Accès au portfolio
-Le site est accessible en ligne à l'adresse : `https://darktoto.github.io/thomas.albin.github.io/`
+Le site est accessible en ligne à l'adresse : `https://t-albin.github.io/thomas.albin.github.io/`
